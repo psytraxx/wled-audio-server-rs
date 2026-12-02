@@ -5,11 +5,11 @@ edition = "2021"
 default-run = "wled-audio-server"
 
 [dependencies]
-anyhow = "1.0"
+anyhow = "1.0.105"
 cpal = "0.18.1"
 rustfft = "6.4"
-clap = { version = "4.6.6", features = ["derive"] }
-ctrlc = "3.5.2"
+clap = { version = "4.6.10", features = ["derive"] }
+ctrlc = "3.5.3"
 if-addrs = "0.15.0"
 dialoguer = "0.12.0"
 
