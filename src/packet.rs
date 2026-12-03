@@ -107,6 +107,9 @@ impl UdpSender {
         socket
             .set_broadcast(true)
             .context("Failed to enable broadcast")?;
+        socket
+            .set_multicast_ttl_v4(2)
+            .context("Failed to set multicast TTL")?;
         let targets = discover_broadcast_targets(port);
         Ok(Self {
             socket,
@@ -153,8 +156,16 @@ impl UdpSender {
     }
 }
 
+/// Multicast group WLED AudioReactive joins for UDP sound sync.
+/// Newer WLED builds (e.g. 16.x) ignore broadcast packets, so this is the primary target.
+const WLED_AUDIO_SYNC_MULTICAST: Ipv4Addr = Ipv4Addr::new(239, 0, 0, 1);
+
 fn discover_broadcast_targets(port: u16) -> Vec<SocketAddr> {
     let mut unique = HashSet::new();
+    unique.insert(SocketAddr::V4(SocketAddrV4::new(
+        WLED_AUDIO_SYNC_MULTICAST,
+        port,
+    )));
     unique.insert(SocketAddr::V4(SocketAddrV4::new(
         Ipv4Addr::new(255, 255, 255, 255),
         port,

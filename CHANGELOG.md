@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
+## 2026-12-03
+
+- Also send AudioSync packets to WLED's multicast group `239.0.0.1` — newer WLED builds (e.g. 16.x) ignore broadcast packets, so audio sync stayed idle.
+
 ## 2026-02-21
 
 - On Linux, the device chooser now hides low-level ALSA plugin entries by filtering known noisy prefixes (`hw:`, `plughw:`, `sysdefault:`, `front:`, `dsnoop:`, `surround`).
